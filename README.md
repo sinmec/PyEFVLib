@@ -12,11 +12,19 @@ PyEFVLib is a Python library that provides tools to support the solution of syst
 8. **bellbird**
 
 ## 1. Installation
-Install PyEFVLib using pip, by typing in the command line:
+PyEFVLib requires Python 3.11 or newer. Install it with pip:
 
 ```bash
 pip install PyEFVLib
 ```
+
+or, once the package is published on conda-forge, with conda:
+
+```bash
+conda install -c conda-forge pyefvlib
+```
+
+To install from a local clone of this repository, run `pip install .` from its root. Contributors can find the development environment setup in [docs/development.md](docs/development.md).
 
 ## 2. Numerical Method
 

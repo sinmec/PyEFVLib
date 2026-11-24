@@ -6,6 +6,9 @@
 
 # Other files
 *.ignore
+.vscode/
+.idea/
+/Results.*
 
 # Distribution files
 build/
@@ -15,3 +18,5 @@ dist/
 # Folders
 __pycache__/
 results/
+.pixi/
+.pytest_cache/
