@@ -32,19 +32,29 @@ pip install PyEFVLib
 
 Take the [heat equation](https://en.wikipedia.org/wiki/Heat_equation#Non-uniform_isotropic_medium) as an example
 
-![eq1](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cnabla%20%5Ccdotp%20%28%20k%5Cnabla%20T%29%20&plus;q%27%27%27%3D%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D)
+```math
+\nabla \cdotp ( k\nabla T) +q'''=\rho c_{p}\tfrac{\partial T}{\partial t}
+```
 
 Integrating in the control volume (CV)
 
-![eq2](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cint%20_%7B%7B%7B%5COmega%7D_%7Bi%7D%7D%7D%5B%20%5Cnabla%20%5Ccdotp%20%28%20k%5Cnabla%20T%29%20&plus;q%27%27%27%5D%20%5C%20%7Bd%7B%5COmega%7D_%7Bi%7D%7D%20%3D%5Cint%20_%7B%7B%7B%5COmega%7D_%7Bi%7D%7D%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20d%7B%5COmega%7D_%7Bi%7D)
+```math
+\int _{{{\Omega}_{i}}}[ \nabla \cdotp ( k\nabla T) +q'''] \ {d{\Omega}_{i}} =\int _{{{\Omega}_{i}}} \rho c_{p}\tfrac{\partial T}{\partial t} d{\Omega}_{i}
+```
 
 And applying the [divergence theorem](https://en.wikipedia.org/wiki/Divergence_theorem)
 
-![eq3](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cint%20_%7B%5CGamma%20%7B_%7Bi%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20%7Bd%5CGamma%20_%7Bi%7D%7D%20&plus;%5Cint%20_%7B%7B%7B%5COmega%7D_%7Bi%7D%7D%7D%20q%27%27%27%7Bd%7B%5COmega%7D_%7Bi%7D%7D%20%3D%5Cint%20_%7B%7B%7B%5COmega%7D_%7Bi%7D%7D%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20d%7B%5COmega%7D_%7Bi%7D)
+```math
+\int _{\Gamma {_{i}}}( k\nabla T) \cdotp \hat{n} \ {d\Gamma _{i}} +\int _{{{\Omega}_{i}}} q'''{d{\Omega}_{i}} =\int _{{{\Omega}_{i}}} \rho c_{p}\tfrac{\partial T}{\partial t} d{\Omega}_{i}
+```
 
-![eq4](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Csum%20_%7Bf%5Cin%20%5CGamma%20_%7Bi%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s%7D_%7Bf%7D%20&plus;q%27%27%27%5C%20%5CDelta%20%5COmega%20_%7Bi%7D%20%3D%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T_%7Bi%7D%7D%7B%5Cpartial%20t%7D%20%5CDelta%20%5COmega%20_%7Bi%7D)
+```math
+\sum _{f\in \Gamma _{i}}( k\nabla T) \cdotp \overrightarrow{\Delta s}_{f} +q'''\ \Delta \Omega _{i} =\rho c_{p}\tfrac{\partial T_{i}}{\partial t} \Delta \Omega _{i}
+```
 
-![eq5](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Csum%20_%7Bf%5Cin%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bpi%5Cin%20f%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s%7D_%7Bpi%7D%20&plus;q%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20%3D%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5CDelta%20T_%7Bi%7D%7D%7B%5CDelta%20t%7D%20%5CDelta%20%5COmega%20_%7Bi%7D)
+```math
+\sum _{f\in \Gamma _{i}}\sum _{pi\in f}( k\nabla T) \cdotp \overrightarrow{\Delta s}_{pi} +q'''\Delta \Omega _{i} =\rho c_{p}\tfrac{\Delta T_{i}}{\Delta t} \Delta \Omega _{i}
+```
 
 ---
 ### 2.3 - Domain Discretization
@@ -65,17 +75,26 @@ We'll start by evaluating the field within an element of our mesh. It'll be expr
 
 And as we know the entire field inside the element, we can evaluate its partial derivatives, as shown below: 
 
-![eq4](https://latex.codecogs.com/png.image?%5Cdpi%7B150%7D%20%5Cbg_white%20p(%5Cvec%7Br%7D)%20=%5Csum%20_%7Bk%7D%5Cmathcal%7BN%7D_%7Bk%7D(%5Cvec%7Br%7D)%20%5Ccdotp%20p_%7Bk%7D%5C%5C%5Cfrac%7B%5Cpartial%20p(%5Cvec%7Br%7D)%7D%7B%5Cpartial%20x_%7Bi%7D%7D%20=%5Csum%20_%7Bk%7D%5Cfrac%7B%5Cpartial%20%5Cmathcal%7BN%7D_%7Bk%7D(%5Cvec%7Br%7D)%7D%7B%5Cpartial%20x_%7Bi%7D%7D%20%5Ccdotp%20p_%7Bk%7D)
+```math
+\begin{gathered}
+p(\vec{r}) =\sum _{k}\mathcal{N}_{k}(\vec{r}) \cdotp p_{k} \\
+\frac{\partial p(\vec{r})}{\partial x_{i}} =\sum _{k}\frac{\partial \mathcal{N}_{k}(\vec{r})}{\partial x_{i}} \cdotp p_{k}
+\end{gathered}
+```
 
 ---
 ### 2.5 - Problem Solution
 Previously, the differential equations expressed the values of the unknowns as a function of their partial derivatives, but as we can express the partial derivatives as a function of the values of the field at the neighboring vertices, so the solution of the problem becomes a system of algebraic equations. 
 
-![eq6](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cbegin%7Bcases%7D%20f_%7B1%7D%28%20p_%7B1%7D%20%2Cp_%7B2%7D%20%2C...%2Cp_%7BN%7D%29%20%3D0%5C%5C%20f_%7B2%7D%28%20p_%7B1%7D%20%2Cp_%7B2%7D%20%2C...%2Cp_%7BN%7D%29%20%3D0%5C%5C%20%5C%20%5C%20%5C%20%5Cvdots%20%5C%5C%20f_%7BN%7D%28%20p_%7B1%7D%20%2Cp_%7B2%7D%20%2C...%2Cp_%7BN%7D%29%20%3D0%20%5Cend%7Bcases%7D)
+```math
+\begin{cases} f_{1}( p_{1} ,p_{2} ,...,p_{N}) =0\\ f_{2}( p_{1} ,p_{2} ,...,p_{N}) =0\\ \ \ \ \vdots \\ f_{N}( p_{1} ,p_{2} ,...,p_{N}) =0 \end{cases}
+```
 
 And in the case of a linear system of equations 
 
-![eq6](https://latex.codecogs.com/png.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cbegin%7Bbmatrix%7D%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%26%20%5Cvdots%20%26%20%5Csquare%20%5C%5C%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%26%20%5Cvdots%20%26%20%5Csquare%20%5C%5C%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%26%20%5Cvdots%20%26%20%5Csquare%20%5C%5C%20%5Cdotsc%20%26%20%5Cdotsc%20%26%20%5Cdotsc%20%26%20%5Cddots%20%26%20%5Csquare%20%5C%5C%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%26%20%5Csquare%20%5Cend%7Bbmatrix%7D%5Cbegin%7Bbmatrix%7D%20p_%7B1%7D%5C%5C%20p_%7B2%7D%5C%5C%20p_%7B3%7D%5C%5C%20%5Cvdots%20%5C%5C%20p_%7BN%7D%20%5Cend%7Bbmatrix%7D%20%3D%5Cbegin%7Bbmatrix%7D%20i_%7B1%7D%5C%5C%20i_%7B2%7D%5C%5C%20i_%7B3%7D%5C%5C%20%5Cvdots%20%5C%5C%20i_%7BN%7D%20%5Cend%7Bbmatrix%7D)
+```math
+\begin{bmatrix} \square & \square & \square & \vdots & \square \\ \square & \square & \square & \vdots & \square \\ \square & \square & \square & \vdots & \square \\ \dotsc & \dotsc & \dotsc & \ddots & \square \\ \square & \square & \square & \square & \square \end{bmatrix}\begin{bmatrix} p_{1}\\ p_{2}\\ p_{3}\\ \vdots \\ p_{N} \end{bmatrix} =\begin{bmatrix} i_{1}\\ i_{2}\\ i_{3}\\ \vdots \\ i_{N} \end{bmatrix}
+```
 
 ---
 ## 3. PyEFVLib Classes - Geometrical Entities
@@ -396,9 +415,23 @@ The current savers are:
 ---
 ## 5. Tutorial
 In order to demonstrate the library classes we'll solve the heat transfer equation. Let's remember the equations:
-![eq7](https://latex.codecogs.com/gif.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cnabla%20%5Ccdotp%20%28%20k%5Cnabla%20T%29%20&plus;q%27%27%27%3D%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%5C%5C%20%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%5B%20%5Cnabla%20%5Ccdotp%20%28%20k%5Cnabla%20T%29%20&plus;q%27%27%27%5D%20%5C%20d%5COmega%20_%7Bi%7D%20%3D%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20d%5COmega%20_%7Bi%7D%5C%5C%20%5Cint%20_%7B%5CGamma%20_%7Bi%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20&plus;%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%20q%27%27%27%5C%20d%5COmega%20_%7Bi%7D%20%3D%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20d%5COmega%20_%7Bi%7D%5C%5C%20%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%28%20k%5Cnabla%20T%29_%7Bip%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D%20&plus;q%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20%3D%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20%5CDelta%20%5COmega%20_%7Bi%7D)
+```math
+\begin{gathered}
+\nabla \cdotp ( k\nabla T) +q'''=\rho c_{p}\tfrac{\partial T}{\partial t} \\
+\int _{\Omega _{i}}[ \nabla \cdotp ( k\nabla T) +q'''] \ d\Omega _{i} =\int _{\Omega _{i}} \rho c_{p}\tfrac{\partial T}{\partial t} d\Omega _{i} \\
+\int _{\Gamma _{i}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} +\int _{\Omega _{i}} q'''\ d\Omega _{i} =\int _{\Omega _{i}} \rho c_{p}\tfrac{\partial T}{\partial t} d\Omega _{i} \\
+\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f}( k\nabla T)_{ip} \cdotp \overrightarrow{\Delta s_{ip}} +q'''\Delta \Omega _{i} =\rho c_{p}\tfrac{\partial T}{\partial t} \Delta \Omega _{i}
+\end{gathered}
+```
 
-![eq8](https://latex.codecogs.com/gif.latex?%5Cdpi%7B120%7D%20%5Cbg_white%20%5Clarge%20%5Cint%5Climits%20_%7Bt%7D%5E%7Bt&plus;%5CDelta%20t%7D%5Cleft%5B%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%28%20k%5Cnabla%20T%29_%7Bip%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D%5Cright%5D%20dt&plus;%5Cint%5Climits%20_%7Bt%7D%5E%7Bt&plus;%5CDelta%20t%7D%20q%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20%5C%20dt%3D%5Cint%5Climits%20_%7Bt%7D%5E%7Bt&plus;%5CDelta%20t%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20%5CDelta%20%5COmega%20_%7Bi%7D%20%5C%20dt%5C%5C%20%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%28%20k%5Cnabla%20T%29_%7Bip%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D%20%5C%20%5CDelta%20t&plus;q%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20%5CDelta%20t%3D%5Crho%20c_%7Bp%7D%5Cleft%28%20T-T%5E%7Bold%7D%5Cright%29%20%5CDelta%20%5COmega%20_%7Bi%7D%5C%5C%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B1%7D%7B%5CDelta%20t%7D%20T%5CDelta%20%5COmega%20_%7Bi%7D%20-%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%28%20k%5Cnabla%20T%29_%7Bip%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D%20%3Dq%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20&plus;%5Crho%20c_%7Bp%7D%5Ctfrac%7B1%7D%7B%5CDelta%20t%7D%20T%5E%7Bold%7D%20%5CDelta%20%5COmega%20_%7Bi%7D%5C%5C%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B1%7D%7B%5CDelta%20t%7D%20T%5CDelta%20%5COmega%20_%7Bi%7D%20-%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%20k%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%5E%7BT%7D%7D%5Cmathbf%7BB%7D_%7Bip%7D%5Coverrightarrow%7BT%5E%7Belem%7D%7D%20%3Dq%27%27%27%5CDelta%20%5COmega%20_%7Bi%7D%20&plus;%5Crho%20c_%7Bp%7D%5Ctfrac%7B1%7D%7B%5CDelta%20t%7D%20T%5E%7Bold%7D%20%5CDelta%20%5COmega%20_%7Bi%7D)
+```math
+\begin{gathered}
+\int\limits _{t}^{t+\Delta t}\left[\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f}( k\nabla T)_{ip} \cdotp \overrightarrow{\Delta s_{ip}}\right] dt+\int\limits _{t}^{t+\Delta t} q'''\Delta \Omega _{i} \ dt=\int\limits _{t}^{t+\Delta t} \rho c_{p}\tfrac{\partial T}{\partial t} \Delta \Omega _{i} \ dt \\
+\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f}( k\nabla T)_{ip} \cdotp \overrightarrow{\Delta s_{ip}} \ \Delta t+q'''\Delta \Omega _{i} \Delta t=\rho c_{p}\left( T-T^{old}\right) \Delta \Omega _{i} \\
+\rho c_{p}\tfrac{1}{\Delta t} T\Delta \Omega _{i} -\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f}( k\nabla T)_{ip} \cdotp \overrightarrow{\Delta s_{ip}} =q'''\Delta \Omega _{i} +\rho c_{p}\tfrac{1}{\Delta t} T^{old} \Delta \Omega _{i} \\
+\rho c_{p}\tfrac{1}{\Delta t} T\Delta \Omega _{i} -\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f} k\overrightarrow{\Delta s_{ip}^{T}}\mathbf{B}_{ip}\overrightarrow{T^{elem}} =q'''\Delta \Omega _{i} +\rho c_{p}\tfrac{1}{\Delta t} T^{old} \Delta \Omega _{i}
+\end{gathered}
+```
 
 We'll start by importing the library and initializing some variables
 
@@ -455,37 +488,51 @@ Notice that in our discretized equation the left-hand side contains only terms i
 
 Remember that the `region` object contains the elements with the same properties, that's why we start the `assembleMatrix` function looping over the regions and calling the properties at that region. Then we loop over the elements, since the innerFaces belong inside the elements, and for the vertices loop we need the subElementVolume.
 
-The ![term1](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B1%7D%7B%5CDelta%20t%7D%20T%5CDelta%20%5COmega%20_%7Bi%7D) term comes from the i-th equation relating the i-th vertex temperature, that's why we add the term to `matrix[vertex.handle][vertex.handle]`
+The $`\rho c_{p}\tfrac{1}{\Delta t} T\Delta \Omega _{i}`$ term comes from the i-th equation relating the i-th vertex temperature, that's why we add the term to `matrix[vertex.handle][vertex.handle]`
 
-Also note that from our surface integral over the control surface, we got the summation over the centroids of the innerFaces (or integration points, denoted in the equations as *ip*). So the loop over the innerFaces of the element will add this term to our linear system of equations. The ![Δs_ip](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D) (or `innerFace.area`) is the area vector of the innerFaces, which modulus is equal to the area of the innerFace and points in the outwards normal direction to the innerFace. So in our summation we add `coefficient` to backwardsVertex because `innerFace.area` is pointing outwards from its control volume, and we subtract it from forwardVertex because `-innerFace.area` is pointing outwards from its control volume.
+Also note that from our surface integral over the control surface, we got the summation over the centroids of the innerFaces (or integration points, denoted in the equations as *ip*). So the loop over the innerFaces of the element will add this term to our linear system of equations. The $`\overrightarrow{\Delta s_{ip}}`$ (or `innerFace.area`) is the area vector of the innerFaces, which modulus is equal to the area of the innerFace and points in the outwards normal direction to the innerFace. So in our summation we add `coefficient` to backwardsVertex because `innerFace.area` is pointing outwards from its control volume, and we subtract it from forwardVertex because `-innerFace.area` is pointing outwards from its control volume.
 
 Since `innerFace.area` is a Point object (and not a numpy.array) we convert it into a 3x1 numpy.array using the `getCoordinates` method, and because `innerFace.globalDerivatives` has `dimension` rows and `element.numberOfVertices` columns, we slice it into a `dimension`x1 numpy.array (removing the z coordinate if the simulation is 2D).
 
-The ![B_ip](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cmathbf%7BB%7D_%7Bip%7D) term is called gradient operator, and it is stored in `innerFace.globalDerivatives`. It's defined as
-![B_ip definition](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cmathbf%7BB%7D_%7Bip%7D%20%3D%5Cbegin%7Bbmatrix%7D%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20x%7D%5Cmathcal%7BN%7D_%7B1%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%20%26%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20x%7D%5Cmathcal%7BN%7D_%7B2%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%20%26%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20x%7D%5Cmathcal%7BN%7D_%7B3%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%5C%5C%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20y%7D%5Cmathcal%7BN%7D_%7B1%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%20%26%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20y%7D%5Cmathcal%7BN%7D_%7B2%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%20%26%20%5Ctfrac%7B%5Cpartial%20%7D%7B%5Cpartial%20y%7D%5Cmathcal%7BN%7D_%7B3%7D%28%20x_%7Bip%7D%20%2Cy_%7Bip%7D%29%20%5Cend%7Bbmatrix%7D)
+The $`\mathbf{B}_{ip}`$ term is called gradient operator, and it is stored in `innerFace.globalDerivatives`. It's defined as
+```math
+\mathbf{B}_{ip} =\begin{bmatrix} \tfrac{\partial }{\partial x}\mathcal{N}_{1}( x_{ip} ,y_{ip}) & \tfrac{\partial }{\partial x}\mathcal{N}_{2}( x_{ip} ,y_{ip}) & \tfrac{\partial }{\partial x}\mathcal{N}_{3}( x_{ip} ,y_{ip})\\ \tfrac{\partial }{\partial y}\mathcal{N}_{1}( x_{ip} ,y_{ip}) & \tfrac{\partial }{\partial y}\mathcal{N}_{2}( x_{ip} ,y_{ip}) & \tfrac{\partial }{\partial y}\mathcal{N}_{3}( x_{ip} ,y_{ip}) \end{bmatrix}
+```
 
 and it has the following property:
-![B_ip property](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cnabla%20p%28%20x_%7Br%7D%20%2Cy_%7Br%7D%29%20%3D%5Cmathbf%7BB%7D_%7Br%7D%5Cbegin%7Bbmatrix%7D%20p_%7B1%7D%20%26%20p_%7B2%7D%20%26%20p_%7B3%7D%20%5Cend%7Bbmatrix%7D%5E%7BT%7D).
+```math
+\nabla p( x_{r} ,y_{r}) =\mathbf{B}_{r}\begin{bmatrix} p_{1} & p_{2} & p_{3} \end{bmatrix}^{T}.
+```
 
 <br/><br/>
 Now we need to turn our attention to the boundary conditions. Previously we simplified our equation by discretizing it only in the interior of the domain, without making considerations about its boundaries. Note that we can express Control Surface = Control Surface (inside the domain) + Control Surface (where the Neumann boundary condition is applied) + Control Surface (where the Dirichlet boundary condition is applied).
-![eq9](https://latex.codecogs.com/png.image?%5Cdpi%7B120%7D%20%5Cbg_white%20%5CGamma%20_%7Bi%7D%20=%5CGamma%20_%7Bi,%5C%20%5Ctext%7Binner%7D%7D%20%5Ccup%20%5CGamma%20_%7Bi,%5C%20%5Ctext%7BNeumann%7D%7D%20%5Ccup%20%5CGamma%20_%7Bi,%5C%20%5Ctext%7BDirichlet%7D%7D)
+```math
+\Gamma _{i} =\Gamma _{i,\ \text{inner}} \cup \Gamma _{i,\ \text{Neumann}} \cup \Gamma _{i,\ \text{Dirichlet}}
+```
 
-So in the ![eq10](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cint%20_%7B%5CGamma%20_%7Bi%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20&plus;%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%20q%27%27%27%5C%20d%5COmega%20_%7Bi%7D%20%3D%5Cint%20_%7B%5COmega%20_%7Bi%7D%7D%20%5Crho%20c_%7Bp%7D%5Ctfrac%7B%5Cpartial%20T%7D%7B%5Cpartial%20t%7D%20d%5COmega%20_%7Bi%7D) step we could have made the following substitution:
+So in the $`\int _{\Gamma _{i}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} +\int _{\Omega _{i}} q'''\ d\Omega _{i} =\int _{\Omega _{i}} \rho c_{p}\tfrac{\partial T}{\partial t} d\Omega _{i}`$ step we could have made the following substitution:
 
-![eq11](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cint%20_%7B%5CGamma%20_%7Bi%2C%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20%3D%5Cint%20_%7B%5CGamma%20_%7Bi%2C%5Ctext%7Binner%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20&plus;%5Cint%20_%7B%5CGamma%20_%7Bi%2C%5Ctext%7BNeumann%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20&plus;%5Cint%20_%7B%5CGamma%20_%7Bi%2C%5Ctext%7BDirichlet%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D)
+```math
+\int _{\Gamma _{i}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} =\int _{\Gamma _{i,\text{inner}}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} +\int _{\Gamma _{i,\text{Neumann}}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} +\int _{\Gamma _{i,\text{Dirichlet}}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i}
+```
 
 Where
 
-![eq12](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cint%20_%7B%5CGamma%20_%7Bi%2C%5Ctext%7Binner%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20%3D%5Csum%20_%7Bf%5C%20%5Cin%20%5C%20%5CGamma%20_%7Bi%7D%7D%5Csum%20_%7Bip%5C%20%5Cin%20%5C%20f%7D%28%20k%5Cnabla%20T%29_%7Bip%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D)
+```math
+\int _{\Gamma _{i,\text{inner}}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} =\sum _{f\ \in \ \Gamma _{i}}\sum _{ip\ \in \ f}( k\nabla T)_{ip} \cdotp \overrightarrow{\Delta s_{ip}}
+```
 
 And
 
-![eq13](https://latex.codecogs.com/gif.latex?%5Cbg_white%20%5Cint%20_%7B%5CGamma%20_%7Bi%2C%5Ctext%7BNeumann%7D%7D%7D%28%20k%5Cnabla%20T%29%20%5Ccdotp%20%5Chat%7Bn%7D%20%5C%20d%5CGamma%20_%7Bi%7D%20%3D%5Coverrightarrow%7Bq%27%27_%7B_%7B%5Ctext%7BNeumann%7D%7D%7D%7D%20%5Ccdotp%20%5Coverrightarrow%7B%5CDelta%20s_%7Bip%7D%7D)
+```math
+\int _{\Gamma _{i,\text{Neumann}}}( k\nabla T) \cdotp \hat{n} \ d\Gamma _{i} =\overrightarrow{q''_{_{\text{Neumann}}}} \cdotp \overrightarrow{\Delta s_{ip}}
+```
 
 The Dirichlet boundary condition is very simple, if it is applied to the i-th vertex, all the elements of the i-th row of the matrix must be 0, except for the i-th element of the i-th row, which is equal to 1. Meanwhile, the i-th element of the independent vector must be the prescribed temperature.
 
-![eq14](https://latex.codecogs.com/gif.latex?%5Cbg_white%20T_%7B1%7D%20%5Ccdotp%200&plus;T_%7B2%7D%20%5Ccdotp%200&plus;...&plus;T_%7Bi%7D%20%5Ccdotp%201&plus;...&plus;T_%7BN%7D%20%5Ccdotp%200%3DT_%7Bi%2C%5Ctext%7Bprescribed%7D%7D)
+```math
+T_{1} \cdotp 0+T_{2} \cdotp 0+...+T_{i} \cdotp 1+...+T_{N} \cdotp 0=T_{i,\text{prescribed}}
+```
 
 That being said, the way we implement the boundary conditions in our matrix is the following
 
